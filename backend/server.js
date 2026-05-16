@@ -39,6 +39,14 @@ app.get('/', (req, res) => {
   });
 });
 
+// Ensure PDFs are served inline (open in browser) instead of as attachments
+app.use((req, res, next) => {
+  if (req.path && req.path.toLowerCase().endsWith('.pdf')) {
+    res.setHeader('Content-Disposition', 'inline');
+  }
+  next();
+});
+
 app.use(express.static(frontendDistPath));
 
 app.use((req, res, next) => {
