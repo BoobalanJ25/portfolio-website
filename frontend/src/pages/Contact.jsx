@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import PageTransition from '../components/PageTransition';
 import { Send, Loader2 } from 'lucide-react';
-import emailjs from '@emailjs/browser';
 import './Pages.css';
 
 const Contact = () => {
@@ -29,19 +28,19 @@ const Contact = () => {
     e.preventDefault();
     setStatus({ submitting: true, success: false, error: null });
     try {
-      // Use EmailJS to send the form. Replace keys below if your template uses different variable names.
-      const templateParams = {
-        from_name: formData.name,
-        from_email: formData.email,
-        message: formData.message,
-      };
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
 
-      await emailjs.send(
-        'service_yuzr6ji', // service ID
-        'template_b1bjjxo', // template ID
-        templateParams,
-        'ctKKNvVRWdzWrYsgQ' // public key
-      );
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result?.error || 'Failed to send message. Please try again later.');
+      }
 
       setStatus({ submitting: false, success: true, error: null });
       setFormData({ name: '', email: '', message: '' });

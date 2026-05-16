@@ -210,9 +210,14 @@
 
 /* Skills Page */
 .skills-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  align-items: stretch;
+}
+
+.skills-column {
+  width: 100%;
 }
 
 .skills-subtitle {
@@ -224,13 +229,17 @@
 
 .skills-grid {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   gap: 1.5rem;
+  align-items: flex-start;
 }
 
 .skill-card {
   padding: 1.5rem;
   border-radius: 15px;
+  flex: 1 1 240px;
+  min-width: 200px;
 }
 
 .skill-category-title {
@@ -501,25 +510,107 @@
 
 /* Responsive adjustments */
 @media screen and (max-width: 992px) {
-  .skills-container, .contact-container {
+  .home-content {
+    gap: 2.5rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .skills-container,
+  .contact-container {
     grid-template-columns: 1fr;
   }
 }
 
 @media screen and (max-width: 768px) {
+  .home-content {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .home-text {
+    width: 100%;
+  }
+
+  .home-description {
+    margin: 0 auto 2rem auto;
+    max-width: 100%;
+  }
+
+  .social-links,
+  .cta-buttons,
+  .resume-buttons,
+  .project-links {
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .home-image-container {
+    width: 100%;
+  }
+
+  .image-frame {
+    width: min(100%, 320px);
+    height: 380px;
+  }
+
   .about-content {
     padding: 2rem;
+  }
+
+  .skills-grid {
+    flex-direction: column;
+  }
+
+  .skill-card {
+    min-width: 100%;
+  }
+
+  .skills-subtitle {
+    font-size: 1.6rem;
+  }
+
+  .skills-container {
+    gap: 1.75rem;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .contact-info,
+  .contact-form,
+  .service-card,
+  .project-content {
+    padding: 1.5rem;
   }
   
   .resume-buttons {
     flex-direction: column;
   }
   
+  .projects-grid,
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
   .projects-grid {
     grid-template-columns: 1fr;
   }
   
   .project-links {
     flex-direction: column;
+  }
+
+  .section-container {
+    padding-top: 5rem;
   }
 }
